@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 端午北京-乌兰布统自驾方案</title>
+  <style>
+    :root {
+      --bg: #f6f7f2;
+      --panel: #ffffff;
+      --ink: #17211a;
+      --muted: #5b645d;
+      --line: #dbe1d5;
+      --green: #2f7d42;
+      --green-soft: #e8f3e6;
+      --blue: #256f8f;
+      --blue-soft: #e7f1f5;
+      --amber: #a96418;
+      --amber-soft: #f8ecdc;
+      --red: #a33a32;
+      --red-soft: #f7e4e1;
+      --shadow: 0 18px 44px rgba(32, 44, 31, 0.1);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .intro,
+    .route-map,
+    .section,
+    .day-card,
+    .note-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      max-width: 760px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    h4 {
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 760px;
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .key-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px;
+      background: #fbfcf8;
+      min-width: 0;
+    }
+
+    .key-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .key-value {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .route-map {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .route-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100%;
+    }
+
+    .route-panel h2 {
+      margin-bottom: 0;
+    }
+
+    .route-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .route-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 720 / 820;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background:
+        linear-gradient(90deg, rgba(47, 125, 66, 0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(47, 125, 66, 0.05) 1px, transparent 1px),
+        #fbfcf8;
+      background-size: 42px 42px;
+    }
+
+    .map-title {
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .route-legend,
+    .route-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .legend-item,
+    .metric-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #fbfcf8;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend-item strong,
+    .metric-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+
+    .swatch.day1 {
+      background: #b5741a;
+    }
+
+    .swatch.day2 {
+      background: #2f7d42;
+    }
+
+    .swatch.day3 {
+      background: #256f8f;
+    }
+
+    .swatch.day4 {
+      background: #a33a32;
+    }
+
+    nav {
+      margin: 18px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .section {
+      padding: 24px;
+      margin-top: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 15px;
+      background: #fbfcf8;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .summary-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .transport-table,
+    .drive-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef4ea;
+      font-size: 13px;
+      color: #33523a;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .days {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .day-card {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .day-date {
+      background: #eef4ea;
+      padding: 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .day-date .month {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .day-date .weekday {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .day-body {
+      padding: 20px;
+    }
+
+    .day-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .sleep {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .slot:last-child {
+      border-bottom: 0;
+    }
+
+    .slot-time {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .slot-main {
+      min-width: 0;
+    }
+
+    .slot-title {
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .slot-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tip {
+      border: 1px solid var(--line);
+      background: #fbfcf8;
+      border-radius: 7px;
+      padding: 12px;
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tip span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .day-nav {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .day-nav h4 {
+      margin-bottom: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .review-card {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 16px;
+      background: #fbfcf8;
+    }
+
+    .review-card h3 {
+      margin: 9px 0 8px;
+    }
+
+    .review-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .review-action {
+      display: block;
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status.keep {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status.short {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .status.drop {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .source-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .photo-item {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #edf2e7;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+    }
+
+    .photo-copy {
+      padding: 8px 0 0;
+    }
+
+    .photo-place {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .photo-title {
+      margin: 4px 0 6px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .photo-source {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .photo-source a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .photo-source a:hover {
+      text-decoration: underline;
+    }
+
+    .day-photos {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .day-photos h4 {
+      margin-bottom: 10px;
+    }
+
+    .note-card {
+      padding: 18px;
+      box-shadow: none;
+    }
+
+    .note-card h3 {
+      margin-bottom: 10px;
+    }
+
+    ul,
+    ol {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 14px;
+      border-left: 4px solid var(--amber);
+      background: var(--amber-soft);
+      border-radius: 0 7px 7px 0;
+      color: #4d371f;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .summary-grid,
+      .decision-grid,
+      .review-grid,
+      .tips {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .key-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 20px, 1180px);
+        padding-top: 14px;
+      }
+
+      .topbar,
+      .day-heading {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .intro,
+      .section {
+        padding: 18px;
+      }
+
+      .key-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-card {
+        grid-template-columns: 1fr;
+      }
+
+      .day-date {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .slot {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .nav-link {
+        justify-content: center;
+        border-radius: 7px;
+      }
+
+      .route-legend,
+      .route-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .actions,
+      nav {
+        display: none;
+      }
+
+      .intro,
+      .route-map,
+      .section,
+      .day-card,
+      .review-card,
+      .photo-item,
+      .note-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">UT</div>
+        <div>端午自驾方案一 · 赤峰进赤峰出 · 2026-06-17 至 2026-06-21</div>
+      </div>
+      <div class="actions">
+        <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="intro">
+        <p class="eyebrow">方案一：请 6 月 18 日一天假，6 月 17 日晚出发</p>
+        <h1>北京到乌兰布统端午 4 晚 4 日自驾攻略</h1>
+        <p class="subtitle">北京高铁到赤峰，赤峰租车自驾。6 月 18 日不再绕额外景点，直接经林西到热水塘休整；后续把热阿线、达达线和达里湖拆成两天走，主线更松，不做景区打卡极限版。</p>
+
+        <div class="key-grid">
+          <div class="key-item">
+            <div class="key-label">去程</div>
+            <div class="key-value">G3679 19:58-22:30</div>
+          </div>
+          <div class="key-item">
+            <div class="key-label">返程</div>
+            <div class="key-value">G3680 20:24-22:40</div>
+          </div>
+          <div class="key-item">
+            <div class="key-label">租车</div>
+            <div class="key-value">赤峰站取还车</div>
+          </div>
+          <div class="key-item">
+            <div class="key-label">节奏</div>
+            <div class="key-value">不赶路，重路景</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="route-map" aria-label="高德坐标路线示意图">
+        <div class="route-panel">
+          <div>
+            <div class="map-title">高德 MCP 路线示意</div>
+            <p>按高德返回坐标绘制，标注赤峰取还车闭环。路线图用于行前理解方向，实际导航以高德实时路线为准。</p>
+          </div>
+          <svg class="route-svg" viewBox="0 0 720 820" role="img" aria-label="赤峰进赤峰出，串联热水塘、热阿线、达达线、达里湖、经棚、乌兰布统的自驾路线">
+            <defs>
+              <marker id="arrow-day1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#b5741a"></path>
+              </marker>
+              <marker id="arrow-day2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#2f7d42"></path>
+              </marker>
+              <marker id="arrow-day3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#256f8f"></path>
+              </marker>
+              <marker id="arrow-day4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#a33a32"></path>
+              </marker>
+            </defs>
+
+            <rect x="18" y="18" width="684" height="784" rx="18" fill="#f7faf2" stroke="#dbe1d5"></rect>
+            <text x="44" y="56" fill="#2f7d42" font-size="20" font-weight="800">赤峰进赤峰出自驾闭环</text>
+            <text x="646" y="70" fill="#5b645d" font-size="13" font-weight="800">北 ↑</text>
+
+            <path d="M610 750 L406 209 L328 272" fill="none" stroke="#b5741a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-day1)"></path>
+            <path d="M328 272 L277 70 L195 86 L70 294" fill="none" stroke="#2f7d42" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-day2)"></path>
+            <path d="M70 294 L281 356 L208 646" fill="none" stroke="#256f8f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-day3)"></path>
+            <path d="M208 646 L610 750" fill="none" stroke="#a33a32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-day4)"></path>
+
+            <g fill="#fff" stroke="#17211a" stroke-width="3">
+              <circle cx="610" cy="750" r="9"></circle>
+              <circle cx="406" cy="209" r="8"></circle>
+              <circle cx="328" cy="272" r="8"></circle>
+              <circle cx="277" cy="70" r="8"></circle>
+              <circle cx="195" cy="86" r="8"></circle>
+              <circle cx="70" cy="294" r="8"></circle>
+              <circle cx="281" cy="356" r="8"></circle>
+              <circle cx="208" cy="646" r="8"></circle>
+            </g>
+
+            <g font-size="15" font-weight="800" fill="#17211a">
+              <text x="526" y="777">赤峰站</text>
+              <text x="413" y="202">林西</text>
+              <text x="335" y="296">热水塘</text>
+              <text x="285" y="64">阿斯哈图外缘</text>
+              <text x="96" y="103">巴彦查干苏木</text>
+              <text x="80" y="288">达里湖</text>
+              <text x="291" y="376">经棚</text>
+              <text x="122" y="668">乌兰布统</text>
+            </g>
+
+            <g font-size="11" font-weight="800">
+              <rect x="330" y="238" width="66" height="22" rx="11" fill="#e8f3e6" stroke="#b9d8b8"></rect>
+              <text x="345" y="253" fill="#2f7d42">热阿线</text>
+              <rect x="275" y="90" width="112" height="22" rx="11" fill="#e8f3e6" stroke="#b9d8b8"></rect>
+              <text x="289" y="105" fill="#2f7d42">阿斯哈图外缘</text>
+              <rect x="84" y="210" width="66" height="22" rx="11" fill="#e8f3e6" stroke="#b9d8b8"></rect>
+              <text x="101" y="225" fill="#2f7d42">达达线</text>
+              <rect x="88" y="316" width="78" height="22" rx="11" fill="#e7f1f5" stroke="#b7d1db"></rect>
+              <text x="104" y="331" fill="#256f8f">达里湖</text>
+              <rect x="104" y="616" width="106" height="22" rx="11" fill="#e7f1f5" stroke="#b7d1db"></rect>
+              <text x="116" y="631" fill="#256f8f">乌兰布统草原</text>
+              <rect x="222" y="625" width="116" height="22" rx="11" fill="#f8ecdc" stroke="#e8caa3"></rect>
+              <text x="234" y="640" fill="#8a5516">将军泡子/五彩山</text>
+            </g>
+
+            <g font-size="12" fill="#5b645d">
+              <text x="570" y="558" font-weight="800" fill="#b5741a">6/18</text>
+              <text x="570" y="576">约 253km / 3h00</text>
+              <text x="128" y="174" font-weight="800" fill="#2f7d42">6/19</text>
+              <text x="128" y="192">约 239km / 3h30</text>
+              <text x="230" y="500" font-weight="800" fill="#256f8f">6/20</text>
+              <text x="230" y="518">约 211km / 2h35</text>
+              <text x="378" y="678" font-weight="800" fill="#a33a32">6/21</text>
+              <text x="378" y="696">约 179km / 3h10</text>
+            </g>
+          </svg>
+
+          <div class="route-legend" aria-label="路线颜色说明">
+            <div class="legend-item"><strong><span class="swatch day1"></span>6/18 赤峰 → 热水塘</strong>不绕额外景点，经林西午饭补给，下午到热水塘休整。</div>
+            <div class="legend-item"><strong><span class="swatch day2"></span>6/19 热阿线 + 达达线</strong>阿斯哈图外缘只作路标和休息点，当晚住达里湖/巴彦查干附近。</div>
+            <div class="legend-item"><strong><span class="swatch day3"></span>6/20 达里湖 → 乌兰布统</strong>达里湖晨景后经棚补给，下午进核心区。</div>
+            <div class="legend-item"><strong><span class="swatch day4"></span>6/21 乌兰布统 → 赤峰</strong>半日收尾，下午返赤峰还车。</div>
+          </div>
+          <div class="route-metrics" aria-label="高德测算里程和驾驶时间">
+            <div class="metric-item"><strong>高德测算 6/18</strong>约 253km，纯驾驶约 3h00。</div>
+            <div class="metric-item"><strong>高德测算 6/19</strong>约 239km，纯驾驶约 3h30。</div>
+            <div class="metric-item"><strong>高德测算 6/20</strong>约 211km，纯驾驶约 2h35。</div>
+            <div class="metric-item"><strong>高德测算 6/21</strong>约 179km，纯驾驶约 3h10；建议 13:30 左右离开乌兰布统。</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <nav aria-label="页面导航">
+      <a href="#overview">总览</a>
+      <a href="#transport">大交通</a>
+      <a href="#drive">自驾路线</a>
+      <a href="#reviews">口碑筛选</a>
+      <a href="#days">每日安排</a>
+      <a href="#decisions">待调整点</a>
+    </nav>
+
+    <section class="section" id="overview">
+      <h2>总览</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <strong>赤峰进赤峰出</strong>
+          <span>北京往返长途用高铁解决，草原段用赤峰租车。</span>
+        </div>
+        <div class="summary-card">
+          <strong>核心公路拆两天</strong>
+          <span>6 月 19 日走热阿线和达达线，6 月 20 日用达里湖晨景自然过渡到乌兰布统。</span>
+        </div>
+        <div class="summary-card">
+          <strong>住宿四段</strong>
+          <span>赤峰 1 晚、热水塘 1 晚、达里湖/巴彦查干 1 晚、乌兰布统 1 晚。</span>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge green">推荐车型：油车 SUV</span>
+        <span class="badge blue">建议两名司机轮换</span>
+        <span class="badge amber">草原路段不要夜驾</span>
+      </div>
+    </section>
+
+    <section class="section" id="transport">
+      <h2>大交通与租车</h2>
+      <table class="transport-table">
+        <thead>
+          <tr>
+            <th>环节</th>
+            <th>安排</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>去程高铁</td>
+            <td>6 月 17 日周三，G3679，北京朝阳 19:58 → 赤峰 22:30</td>
+            <td>12306 MCP 查询：二等座当前有票，价格 214 元；最终以 12306 下单页为准。</td>
+          </tr>
+          <tr>
+            <td>赤峰首晚</td>
+            <td>住赤峰站、市中心或万达附近</td>
+            <td>到站已晚，不建议当晚取车开夜路。</td>
+          </tr>
+          <tr>
+            <td>租车</td>
+            <td>6 月 18 日早上赤峰站取车，6 月 21 日傍晚赤峰站还车</td>
+            <td>优先油车 SUV；确认异地救援、保险、轮胎状态、是否限制草原路。</td>
+          </tr>
+          <tr>
+            <td>返程高铁</td>
+            <td>6 月 21 日周日，G3680，赤峰 20:24 → 北京朝阳 22:40</td>
+            <td>给还车、晚饭、进站留缓冲；不建议订 19:32 那趟作为唯一返程。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="drive">
+      <h2>自驾路线拆分</h2>
+      <table class="drive-table">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>路线</th>
+            <th>强度</th>
+            <th>住宿</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>6 月 18 日</td>
+            <td>赤峰 → 林西 → 热水塘</td>
+            <td>舒适，午饭补给后直接到热水塘休整</td>
+            <td>热水塘</td>
+          </tr>
+          <tr>
+            <td>6 月 19 日</td>
+            <td>热水塘 → 热阿线 → 阿斯哈图外缘短停 → 达达线 → 达里湖/巴彦查干</td>
+            <td>中等偏上，核心公路日，不再赶回经棚</td>
+            <td>达里湖/巴彦查干附近</td>
+          </tr>
+          <tr>
+            <td>6 月 20 日</td>
+            <td>达里湖晨景 → 经棚补给 → 乌兰布统 → 自然景观点半日</td>
+            <td>舒适，上午转场，下午只选一个日落点</td>
+            <td>乌兰布统</td>
+          </tr>
+          <tr>
+            <td>6 月 21 日</td>
+            <td>乌兰布统半日 → 赤峰还车 → 北京</td>
+            <td>返程日，必须留足缓冲</td>
+            <td>回北京</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        导航建议：6 月 18 日不再绕额外景点，直接经林西到热水塘，把体力留给后面的热阿线和达达线。达达线不要只搜“达里湖到阿斯哈图”，可把“巴彦查干苏木”设为途经点，达里湖段按图中提示走达里湖北岸、鲁王城、达里湖南岸一线，避免误入不好走的坑洼路。
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <h2>小红书口碑筛选</h2>
+      <div class="review-grid">
+        <div class="review-card">
+          <span class="status short">保留短停</span>
+          <h3>达里湖</h3>
+          <p>和达达线一起出现时口碑更好，单独深度景区游的评价分化更大。</p>
+          <span class="review-action">处理：住附近，看傍晚或晨景，不做完整景区游。</span>
+        </div>
+        <div class="review-card">
+          <span class="status keep">强保留</span>
+          <h3>热阿线 + 达达线</h3>
+          <p>普通攻略和自驾路线笔记里出现频率高，是这次赤峰进出的核心价值。</p>
+          <span class="review-action">处理：6 月 19 日围绕两条公路线安排，终点放在达里湖附近。</span>
+        </div>
+        <div class="review-card">
+          <span class="status keep">保留优先</span>
+          <h3>将军泡子 / 五彩山</h3>
+          <p>乌兰布统内部以自然景观为主，优先看日落、草原和开阔地貌，减少重复买项目。</p>
+          <span class="review-action">处理：两天里按天气选 1-2 个，不追求全打卡。</span>
+        </div>
+      </div>
+      <div class="source-note">筛选依据：2026 年 6 月 7 日用小红书检索地点名、攻略、避雷、值不值得、门票、免费玩法等关键词后的口碑趋势；出发前仍建议再看当天路况和景区开放信息。</div>
+    </section>
+
+    <section class="section" id="days">
+      <h2>每日详细安排</h2>
+      <div class="days">
+        <article class="day-card">
+          <div class="day-date">
+            <div>
+              <div class="month">6 月 17 日</div>
+              <div class="weekday">周三</div>
+            </div>
+            <div class="weekday">北京 → 赤峰</div>
+          </div>
+          <div class="day-body">
+            <div class="day-heading">
+              <h3>下班后出发，赤峰落地休息</h3>
+              <span class="sleep">住赤峰市区</span>
+            </div>
+            <div class="timeline">
+              <div class="slot">
+                <div class="slot-time">19:58</div>
+                <div class="slot-main">
+                  <div class="slot-title">北京朝阳站乘 G3679</div>
+                  <div class="slot-desc">建议提前 45-60 分钟到站，晚高铁别卡点。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">22:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">抵达赤峰站</div>
+                  <div class="slot-desc">打车去酒店。不要当晚取车，也不要夜里开往草原。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">23:10</div>
+                <div class="slot-main">
+                  <div class="slot-title">入住休息</div>
+                  <div class="slot-desc">酒店选赤峰站、市中心、万达附近，第二天取车方便。</div>
+                </div>
+              </div>
+            </div>
+            <div class="day-nav">
+              <h4>高德导航</h4>
+              <div class="nav-links">
+                <a class="nav-link" href="https://uri.amap.com/marker?position=118.901624,42.275612&amp;name=%E8%B5%A4%E5%B3%B0%E7%AB%99&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">赤峰站定位</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-card">
+          <div class="day-date">
+            <div>
+              <div class="month">6 月 18 日</div>
+              <div class="weekday">周四，请假日</div>
+            </div>
+            <div class="weekday">赤峰 → 热水塘</div>
+          </div>
+          <div class="day-body">
+            <div class="day-heading">
+              <h3>取车后经林西到热水塘，下午泡温泉休整</h3>
+              <span class="sleep">住热水塘</span>
+            </div>
+            <div class="timeline">
+              <div class="slot">
+                <div class="slot-time">08:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">赤峰站取车</div>
+                  <div class="slot-desc">检查轮胎、备胎、玻璃水、保险范围；提前下载离线地图。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">09:15</div>
+                <div class="slot-main">
+                  <div class="slot-title">赤峰 → 林西</div>
+                  <div class="slot-desc">约 215km，纯驾驶约 2h24。第一天不绕路找额外景点，先把取车和长转场稳稳完成。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">12:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">林西午饭和补给</div>
+                  <div class="slot-desc">吃饭、加油、买第二天路上的水和零食。这里是进入热阿线前最稳的补给点之一。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">13:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">林西 → 热水塘</div>
+                  <div class="slot-desc">约 37km，纯驾驶约 35 分钟。下午只做短转场，不临时加景点。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">14:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">抵达热水塘</div>
+                  <div class="slot-desc">办理入住、休息、确认晚饭。早到就是这一天的价值。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">16:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">泡温泉/轻松散步</div>
+                  <div class="slot-desc">把这天当作恢复日，晚上早点睡，给第二天景观公路日回血。</div>
+                </div>
+              </div>
+            </div>
+            <div class="tips">
+              <div class="tip">
+                <strong>当天重点</strong>
+                <span>少开一小时多，早点到热水塘，把体力留给 6 月 19 日热阿线和达达线。</span>
+              </div>
+              <div class="tip">
+                <strong>玩法边界</strong>
+                <span>这天不再安排额外景点；如果取车晚，就压缩林西停留，保证下午到热水塘。</span>
+              </div>
+            </div>
+            <div class="day-nav">
+              <h4>高德导航</h4>
+              <div class="nav-links">
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=118.901624,42.275612,%E8%B5%A4%E5%B3%B0%E7%AB%99&amp;to=118.055450,43.618120,%E6%9E%97%E8%A5%BF%E5%8E%BF&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">赤峰站 → 林西</a>
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=118.055450,43.618120,%E6%9E%97%E8%A5%BF%E5%8E%BF&amp;to=117.733405,43.460983,%E7%83%AD%E6%B0%B4%E5%A1%98%E9%95%87&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">林西 → 热水塘</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-card">
+          <div class="day-date">
+            <div>
+              <div class="month">6 月 19 日</div>
+              <div class="weekday">周五，端午 D1</div>
+            </div>
+            <div class="weekday">热阿线 + 达达线</div>
+          </div>
+          <div class="day-body">
+            <div class="day-heading">
+              <h3>本次自驾精华日：热阿线、达达线，到达里湖收住</h3>
+              <span class="sleep">住达里湖/巴彦查干附近</span>
+            </div>
+            <div class="timeline">
+              <div class="slot">
+                <div class="slot-time">08:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">热水塘出发，进入热阿线</div>
+                  <div class="slot-desc">热水塘至阿斯哈图方向约 82km。山路、森林、草甸交替，边走边停。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">10:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">阿斯哈图外缘短停</div>
+                  <div class="slot-desc">不买票进景区，只做休息、拍照和厕所补给，尽快回到公路景观节奏。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">12:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">进入达达线，往巴彦查干方向</div>
+                  <div class="slot-desc">阿斯哈图到巴彦查干约 44km，真正好看的部分在路上，看到安全停车点再停。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">13:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">巴彦查干午饭/路餐</div>
+                  <div class="slot-desc">餐饮条件按实际路况灵活处理，车上提前备水和干粮，别为了找店拖太晚。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">15:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">巴彦查干 → 达里湖</div>
+                  <div class="slot-desc">约 113km。下午不再赶经棚，把湖边和草原公路留出呼吸感。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">17:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">达里湖/巴彦查干附近入住</div>
+                  <div class="slot-desc">看天气决定湖边日落或直接休息。晚饭和住宿条件要提前预期保守一点。</div>
+                </div>
+              </div>
+            </div>
+            <div class="tips">
+              <div class="tip">
+                <strong>当天重点</strong>
+                <span>景观公路优先，阿斯哈图只当路标，避免晚上赶路。</span>
+              </div>
+              <div class="tip">
+                <strong>补给提醒</strong>
+                <span>出发前加满油，带水和零食；当晚住宿尽早订，达里湖周边选择少于经棚。</span>
+              </div>
+            </div>
+            <div class="day-nav">
+              <h4>高德导航</h4>
+              <div class="nav-links">
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.733405,43.460983,%E7%83%AD%E6%B0%B4%E5%A1%98%E9%95%87&amp;to=117.524483,43.962185,%E9%98%BF%E6%96%AF%E5%93%88%E5%9B%BE%E7%9F%B3%E6%9E%97%E6%99%AF%E5%8C%BA&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">热水塘 → 阿斯哈图外缘</a>
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.524483,43.962185,%E9%98%BF%E6%96%AF%E5%93%88%E5%9B%BE%E7%9F%B3%E6%9E%97%E6%99%AF%E5%8C%BA&amp;to=117.184202,43.921858,%E5%B7%B4%E5%BD%A6%E6%9F%A5%E5%B9%B2%E8%8B%8F%E6%9C%A8&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">阿斯哈图 → 巴彦查干</a>
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.184202,43.921858,%E5%B7%B4%E5%BD%A6%E6%9F%A5%E5%B9%B2%E8%8B%8F%E6%9C%A8&amp;to=116.670383,43.405842,%E8%BE%BE%E9%87%8C%E6%B9%96&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">巴彦查干 → 达里湖</a>
+              </div>
+            </div>
+            <div class="day-photos">
+              <h4>相关实拍参考</h4>
+              <div class="photo-grid">
+                <figure class="photo-item">
+                  <img src="assets/xhs/reda-dada-road-04.webp" alt="热阿线达达线草原公路参考图">
+                  <figcaption class="photo-copy">
+                    <div class="photo-place">热阿线/达达线</div>
+                    <div class="photo-title">草原公路实拍氛围</div>
+                    <div class="photo-source">相关笔记：<a href="https://www.xiaohongshu.com/explore/687f7ef900000000150230ac">热阿&达达线自驾</a></div>
+                  </figcaption>
+                </figure>
+                <figure class="photo-item">
+                  <img src="assets/xhs/reda-dada-guide-05.webp" alt="热阿线达达线导航攻略参考图">
+                  <figcaption class="photo-copy">
+                    <div class="photo-place">热阿线/达达线</div>
+                    <div class="photo-title">一天穿行路线参考</div>
+                    <div class="photo-source">相关笔记：<a href="https://www.xiaohongshu.com/explore/68a32b65000000001b0320ca">热阿-达达线攻略</a></div>
+                  </figcaption>
+                </figure>
+                <figure class="photo-item">
+                  <img src="assets/xhs/dali-lake-sunset-06.webp" alt="达里湖日落参考图">
+                  <figcaption class="photo-copy">
+                    <div class="photo-place">达里湖</div>
+                    <div class="photo-title">湖边短停和日落想象</div>
+                    <div class="photo-source">相关笔记：<a href="https://www.xiaohongshu.com/explore/686e6f720000000023007637">达里湖日落实拍</a></div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-card">
+          <div class="day-date">
+            <div>
+              <div class="month">6 月 20 日</div>
+              <div class="weekday">周六，端午 D2</div>
+            </div>
+            <div class="weekday">达里湖 → 乌兰布统</div>
+          </div>
+          <div class="day-body">
+            <div class="day-heading">
+              <h3>达里湖晨景后进乌兰布统，下午只抓一个日落点</h3>
+              <span class="sleep">住乌兰布统</span>
+            </div>
+            <div class="timeline">
+              <div class="slot">
+                <div class="slot-time">08:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">达里湖晨景/湖边短停</div>
+                  <div class="slot-desc">天气好就看一眼湖面和晨光；天气一般就吃早饭、退房，不为湖区深玩消耗时间。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">09:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">达里湖 → 经棚</div>
+                  <div class="slot-desc">约 85km，纯驾驶约 1h07。到经棚午饭、加油、补水，顺便确认进乌兰布统路况。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">12:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">经棚 → 乌兰布统</div>
+                  <div class="slot-desc">约 126km，纯驾驶约 1h30。下午到核心区后先入住休息，不立刻连续赶景点。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">15:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">抵达乌兰布统，午后入住</div>
+                  <div class="slot-desc">住乌兰布统镇或红山军马场附近。先确认晚饭、停车和第二天退房时间。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">17:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">将军泡子 / 五彩山二选一</div>
+                  <div class="slot-desc">天气好优先将军泡子日落；想看开阔草原和山坡色块就选五彩山。不要两个都硬赶。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">20:00</div>
+                <div class="slot-main">
+                  <div class="slot-title">回镇上晚饭</div>
+                  <div class="slot-desc">不建议夜里继续找景点，草原路上牲畜和暗坑风险更高。</div>
+                </div>
+              </div>
+            </div>
+            <div class="tips">
+              <div class="tip">
+                <strong>当天重点</strong>
+                <span>把前一天的 300 多公里拆掉，下午只抓一个日落点。</span>
+              </div>
+              <div class="tip">
+                <strong>取舍原则</strong>
+                <span>将军泡子和五彩山按天气二选一，不追求全打卡。</span>
+              </div>
+            </div>
+            <div class="day-nav">
+              <h4>高德导航</h4>
+              <div class="nav-links">
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=116.670383,43.405842,%E8%BE%BE%E9%87%8C%E6%B9%96&amp;to=117.539503,43.253204,%E7%BB%8F%E6%A3%9A%E9%95%87&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">达里湖 → 经棚</a>
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.539503,43.253204,%E7%BB%8F%E6%A3%9A%E9%95%87&amp;to=117.240861,42.534721,%E4%B9%8C%E5%85%B0%E5%B8%83%E7%BB%9F%E6%97%85%E6%B8%B8%E6%99%AF%E5%8C%BA&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">经棚 → 乌兰布统</a>
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.240861,42.534721,%E4%B9%8C%E5%85%B0%E5%B8%83%E7%BB%9F%E6%97%85%E6%B8%B8%E6%99%AF%E5%8C%BA&amp;to=117.139570,42.496031,%E4%B9%8C%E5%85%B0%E5%B8%83%E7%BB%9F%E4%BA%94%E5%BD%A9%E5%B1%B1&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">乌兰布统 → 五彩山</a>
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.240861,42.534721,%E4%B9%8C%E5%85%B0%E5%B8%83%E7%BB%9F%E6%97%85%E6%B8%B8%E6%99%AF%E5%8C%BA&amp;to=117.157662,42.593215,%E5%B0%86%E5%86%9B%E6%B3%A1%E5%AD%90&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">乌兰布统 → 将军泡子</a>
+              </div>
+            </div>
+            <div class="day-photos">
+              <h4>相关实拍参考</h4>
+              <div class="photo-grid">
+                <figure class="photo-item">
+                  <img src="assets/xhs/wulan-jiangjun-07.webp" alt="乌兰布统将军泡子参考图">
+                  <figcaption class="photo-copy">
+                    <div class="photo-place">乌兰布统/将军泡子</div>
+                    <div class="photo-title">自然景观点优先</div>
+                    <div class="photo-source">相关笔记：<a href="https://www.xiaohongshu.com/explore/68a2748b000000001d02e7fe">将军泡子参考</a></div>
+                  </figcaption>
+                </figure>
+                <figure class="photo-item">
+                  <img src="assets/xhs/wulan-horse-08.webp" alt="乌兰布统将军泡子马踏水花参考图">
+                  <figcaption class="photo-copy">
+                    <div class="photo-place">乌兰布统/将军泡子</div>
+                    <div class="photo-title">天气好时看日落和马群</div>
+                    <div class="photo-source">相关笔记：<a href="https://www.xiaohongshu.com/explore/68d5da9b0000000013015172">将军泡子实拍</a></div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-card">
+          <div class="day-date">
+            <div>
+              <div class="month">6 月 21 日</div>
+              <div class="weekday">周日，端午 D3</div>
+            </div>
+            <div class="weekday">乌兰布统 → 赤峰 → 北京</div>
+          </div>
+          <div class="day-body">
+            <div class="day-heading">
+              <h3>上午轻量收尾，下午留足返程缓冲</h3>
+              <span class="sleep">回北京</span>
+            </div>
+            <div class="timeline">
+              <div class="slot">
+                <div class="slot-time">08:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">乌兰布统半日</div>
+                  <div class="slot-desc">从五彩山、将军泡子里选 1 个前一天没看的点，或者只在镇周边轻松散步。不要安排越野深穿越。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">12:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">午饭后准备返赤峰</div>
+                  <div class="slot-desc">检查油量，导航预计时间加 30-60 分钟缓冲。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">13:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">乌兰布统出发回赤峰</div>
+                  <div class="slot-desc">不要晚于 14:00 出发。返程日宁可早到赤峰，也不要卡高铁。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">17:30</div>
+                <div class="slot-main">
+                  <div class="slot-title">赤峰还车和晚饭</div>
+                  <div class="slot-desc">预留加油、验车、开发票、晚饭时间。</div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="slot-time">20:24</div>
+                <div class="slot-main">
+                  <div class="slot-title">G3680 赤峰 → 北京朝阳</div>
+                  <div class="slot-desc">22:40 到北京朝阳，端午行程结束。</div>
+                </div>
+              </div>
+            </div>
+            <div class="day-nav">
+              <h4>高德导航</h4>
+              <div class="nav-links">
+                <a class="nav-link" href="https://uri.amap.com/navigation?from=117.240861,42.534721,%E4%B9%8C%E5%85%B0%E5%B8%83%E7%BB%9F%E6%97%85%E6%B8%B8%E6%99%AF%E5%8C%BA&amp;to=118.901624,42.275612,%E8%B5%A4%E5%B3%B0%E7%AB%99&amp;mode=car&amp;policy=1&amp;src=MyTravel&amp;coordinate=gaode&amp;callnative=0" target="_blank" rel="noopener">乌兰布统 → 赤峰站</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="decisions">
+      <h2>待调整点</h2>
+      <div class="decision-grid">
+        <div class="note-card">
+          <h3>需要你确认</h3>
+          <ul>
+            <li>6 月 18 日热水塘酒店更偏温泉条件，还是更偏第二天出发方便。</li>
+            <li>6 月 19 日达里湖/巴彦查干附近具体住哪家。</li>
+            <li>乌兰布统内部更偏五彩山还是将军泡子，以及哪天看日落。</li>
+            <li>是否需要预留骑马体验；如果要骑马，尽量放在乌兰布统镇附近成熟马场。</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>不建议调整</h3>
+          <ul>
+            <li>不建议 6 月 17 日晚到赤峰后夜里取车。</li>
+            <li>不建议 6 月 19 日把阿斯哈图、达里湖都深度游玩。</li>
+            <li>不建议为了额外景区深玩压缩热水塘和乌兰布统的休息时间。</li>
+            <li>不建议 6 月 21 日下午太晚离开乌兰布统。</li>
+            <li>不建议普通轿车走不确定草原小路，路线以铺装/成熟公路为主。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        当前版本是“舒服可执行版”，不是打卡极限版。后续你可以直接告诉我想增删哪一天、哪个点，我会继续改 HTML。
+      </div>
+    </section>
+
+    <p class="footer">资料状态：大交通按 12306 MCP 于 2026-06-07 查询结果整理；景区、路况、门票和租车政策出发前需再核验。</p>
+  </main>
+</body>
+</html>
